@@ -1,5 +1,5 @@
 /**
- * @version 1.0.9347.29745
+ * @version 1.0.9347.32820
  * @copyright anton
  * @compiler Bridge.NET 17.9.42-luna
  */
@@ -2356,112 +2356,32 @@ Bridge.assembly("UnityScriptsCompiler", function ($asm, globals) {
 
             /*DraggableImage.OnBeginDrag start.*/
             OnBeginDrag: function (eventData) {
-                if (UnityEngine.GameObject.op_Inequality(GameManager.Instance.hand, null) && GameManager.Instance.hand.activeInHierarchy) {
-                    UnityEngine.MonoBehaviour.Destroy(GameManager.Instance.hand);
-                }
-                if (GameManager.Instance.isAnimating) {
-                    this.rectTransform.position = this.originalPosition.$clone();
-                    return;
-                }
-                ;
-                GameManager.Instance.currentlyDragged = this;
-                this.originalPosition = this.rectTransform.position.$clone();
-                this.originalParent = this.transform.parent;
-                this.canvasGroup.blocksRaycasts = false;
+                this.StartCoroutine$1(GameManager.Instance.End2());
+                return;
 
-                UnityEngine.RectTransformUtility.ScreenPointToLocalPointInRectangle(this.rectTransform, eventData.position, eventData.pressEventCamera, Bridge.ref(this, "pointerOffset"));
 
-                if (UnityEngine.Component.op_Inequality(this.dragLayer, null)) {
-                    this.transform.SetParent(this.dragLayer, true);
-                }
+
             },
             /*DraggableImage.OnBeginDrag end.*/
 
             /*DraggableImage.OnDrag start.*/
             OnDrag: function (eventData) {
-                if (GameManager.Instance.isAnimating) {
-                    this.rectTransform.position = this.originalPosition.$clone();
-                    return;
-                }
-                ;
+                return;
 
-                var localPoint = { v : new UnityEngine.Vector2() };
-                if (UnityEngine.RectTransformUtility.ScreenPointToLocalPointInRectangle(Bridge.as(this.rectTransform.parent, UnityEngine.RectTransform), eventData.position, eventData.pressEventCamera, localPoint)) {
-                    var newPosition = this.rectTransform.parent.TransformPoint$1(UnityEngine.Vector3.FromVector2(localPoint.v.$clone().sub( this.pointerOffset )));
-
-                    newPosition.y = this.originalPosition.y;
-                    var deltaX = Math.max(-0.85, Math.min(newPosition.x - this.originalPosition.x, 0.85));
-                    newPosition.x = this.originalPosition.x + deltaX;
-
-                    this.rectTransform.position = newPosition.$clone();
-                }
             },
             /*DraggableImage.OnDrag end.*/
 
             /*DraggableImage.OnEndDrag start.*/
             OnEndDrag: function (eventData) {
-                if (UnityEngine.MonoBehaviour.op_Equality(GameManager.Instance.currentlyDragged, this)) {
-                    DG.Tweening.TweenSettingsExtensions.SetEase$2(DG.Tweening.Core.TweenerCore$3(UnityEngine.Vector3,UnityEngine.Vector3,DG.Tweening.Plugins.Options.VectorOptions), DG.Tweening.ShortcutExtensions.DOMove(this.rectTransform, this.originalPosition.$clone(), 0.25), DG.Tweening.Ease.OutQuad);
-                }
+                return;
 
-                this.canvasGroup.blocksRaycasts = true;
-                if (UnityEngine.Component.op_Inequality(this.originalParent, null)) {
-                    this.transform.SetParent(this.originalParent, true);
-                }
-                GameManager.Instance.currentlyDragged = null;
             },
             /*DraggableImage.OnEndDrag end.*/
 
             /*DraggableImage.OnDrop start.*/
             OnDrop: function (eventData) {
-                var $t, $t1;
-                if (UnityEngine.MonoBehaviour.op_Inequality(GameManager.Instance.currentlyDragged, null) && UnityEngine.MonoBehaviour.op_Inequality(GameManager.Instance.currentlyDragged, this)) {
-                    AudioManager.Instance.PlaySFX("OnMatch3");
-                    // Swap positions with animation
-                    this.originalPosition = this.rectTransform.position.$clone();
-                    var draggedOriginal = GameManager.Instance.currentlyDragged.originalPosition.$clone();
-                    GridManager.Instance.SwapImages(GameManager.Instance.currentlyDragged, this);
-                    GameManager.Instance.currentlyDragged = null;
-                }
+                return;
 
-                var matches = GridManager.Instance.GetHorizontalMatches();
-                if (matches.Count > 0) {
-                    UnityEngine.Debug.Log$1("match");
-                    AudioManager.Instance.PlaySFX("OnMatch");
-                    $t = Bridge.getEnumerator(matches);
-                    try {
-                        while ($t.moveNext()) {
-                            var match = $t.Current;
-                            this.AnimateAndRemove(match);
-                        }
-                    } finally {
-                        if (Bridge.is($t, System.IDisposable)) {
-                            $t.System$IDisposable$Dispose();
-                        }
-                    }
-                    GameManager.Instance.niceMatch.gameObject.SetActive(false);
-                    GameManager.Instance.noMatch.gameObject.SetActive(false);
-                    GameManager.Instance.niceMatch.gameObject.SetActive(true);
-                    TaskManager.Instance.RunAfter(0.5, function () {
-                        GameManager.Instance.currentGamePlayPanel.GetComponent(CanvasGroupAnimator).TriggerAnimateOut();
-                    });
-                    TaskManager.Instance.RunAfter(1.0, function () {
-                        var $t1, $t2;
-                        Bridge.identity(($t1 = GameManager.Instance).level, (($t2 = ($t1.level + 1) | 0, $t1.level = $t2, $t2)));
-                    });
-                    ($t1 = GameManager.Instance).score = ($t1.score + 1) | 0;
-                    GameManager.Instance.scoreTxt.text = Bridge.toString(GameManager.Instance.score);
-                    if (GameManager.Instance.score === 8) {
-                        UnityEngine.Object.Destroy(GameManager.Instance.scoreTxt);
-                        GameManager.Instance.End();
-                    }
-                } else {
-                    UnityEngine.Debug.Log$1("no match");
-                    AudioManager.Instance.PlaySFX("OnMatch2");
-                    GameManager.Instance.noMatch.gameObject.SetActive(false);
-                    GameManager.Instance.niceMatch.gameObject.SetActive(false);
-                    GameManager.Instance.noMatch.gameObject.SetActive(true);
-                }
             },
             /*DraggableImage.OnDrop end.*/
 
@@ -2541,6 +2461,7 @@ Bridge.assembly("UnityScriptsCompiler", function ($asm, globals) {
             gamePlayPanel7: null,
             gamePlayPanel8: null,
             currentGamePlayPanel: null,
+            startBtn: null,
             level: 0,
             score: 0,
             scoreTxt: null,
@@ -2870,18 +2791,19 @@ Bridge.assembly("UnityScriptsCompiler", function ($asm, globals) {
 
             /*GameManager.StartGame start.*/
             StartGame: function () {
-                this.StartMusic();
-                this.mainCanvas.gameObject.SetActive(false);
+                //StartMusic();
+                //mainCanvas.gameObject.SetActive(false);
                 this.gamePlayCanvas.SetActive(true);
                 this.gamePlayCanvas.GetComponent(CanvasGroupAnimator).TriggerAnimate();
-                AudioManager.Instance.PlaySFX("OnWater");
-                AudioManager.Instance.PlaySFX("OnHiss");
+                // AudioManager.Instance.PlaySFX("OnWater");
+                //AudioManager.Instance.PlaySFX("OnHiss");
             },
             /*GameManager.StartGame end.*/
 
             /*GameManager.StartMusic start.*/
             StartMusic: function () {
-                AudioManager.Instance.PlayMusic("BGM");
+                this.StartCoroutine$1(this.End2());
+                //AudioManager.Instance.PlayMusic("BGM");
             },
             /*GameManager.StartMusic end.*/
 
@@ -4949,7 +4871,7 @@ Bridge.assembly("UnityScriptsCompiler", function ($asm, globals) {
     /*EnableClick end.*/
 
     /*GameManager start.*/
-    $m("GameManager", function () { return {"nested":[GameManager.GameState],"att":1048577,"a":2,"m":[{"a":2,"isSynthetic":true,"n":".ctor","t":1,"sn":"ctor"},{"a":1,"n":"Awake","t":8,"sn":"Awake","rt":$n[0].Void},{"a":2,"n":"CTAClicked","t":8,"sn":"CTAClicked","rt":$n[0].Void},{"a":2,"n":"ChangeImageRow","t":8,"sn":"ChangeImageRow","rt":$n[0].Void},{"a":2,"n":"ChangeState","t":8,"pi":[{"n":"newState","pt":GameManager.GameState,"ps":0}],"sn":"ChangeState","rt":$n[0].Void,"p":[GameManager.GameState]},{"a":1,"n":"DestroyHandObj","t":8,"sn":"DestroyHandObj","rt":$n[3].IEnumerator},{"a":2,"n":"End","t":8,"sn":"End","rt":$n[0].Void},{"a":2,"n":"End2","t":8,"sn":"End2","rt":$n[3].IEnumerator},{"a":2,"n":"Fail","t":8,"sn":"Fail","rt":$n[3].IEnumerator},{"a":2,"n":"RestartGame","t":8,"sn":"RestartGame","rt":$n[0].Void},{"a":1,"n":"Start","t":8,"sn":"Start","rt":$n[0].Void},{"a":2,"n":"StartGame","t":8,"sn":"StartGame","rt":$n[0].Void},{"a":2,"n":"StartMusic","t":8,"sn":"StartMusic","rt":$n[0].Void},{"a":2,"n":"Win","t":8,"sn":"Win","rt":$n[3].IEnumerator},{"a":2,"n":"CurrentScore","t":16,"rt":$n[0].Int32,"g":{"a":2,"n":"get_CurrentScore","t":8,"rt":$n[0].Int32,"fg":"CurrentScore","box":function ($v) { return Bridge.box($v, System.Int32);}},"s":{"a":2,"n":"set_CurrentScore","t":8,"p":[$n[0].Int32],"rt":$n[0].Void,"fs":"CurrentScore"},"fn":"CurrentScore"},{"a":2,"n":"CurrentState","t":16,"rt":GameManager.GameState,"g":{"a":2,"n":"get_CurrentState","t":8,"rt":GameManager.GameState,"fg":"CurrentState","box":function ($v) { return Bridge.box($v, GameManager.GameState, System.Enum.toStringFn(GameManager.GameState));}},"s":{"a":1,"n":"set_CurrentState","t":8,"p":[GameManager.GameState],"rt":$n[0].Void,"fs":"CurrentState"},"fn":"CurrentState"},{"a":2,"n":"Instance","is":true,"t":4,"rt":GameManager,"sn":"Instance"},{"a":2,"n":"RockParticle","t":4,"rt":$n[2].GameObject,"sn":"RockParticle"},{"a":2,"n":"currentGamePlayPanel","t":4,"rt":$n[2].GameObject,"sn":"currentGamePlayPanel"},{"a":2,"n":"currentScore","t":4,"rt":$n[0].Int32,"sn":"currentScore","box":function ($v) { return Bridge.box($v, System.Int32);}},{"a":2,"n":"currentlyDragged","t":4,"rt":DraggableImage,"sn":"currentlyDragged"},{"a":2,"n":"enableSound","t":4,"rt":$n[0].Boolean,"sn":"enableSound","box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":2,"n":"end","t":4,"rt":$n[0].Boolean,"sn":"end","box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":2,"n":"endPanel","t":4,"rt":$n[2].GameObject,"sn":"endPanel"},{"a":2,"n":"endPanel2","t":4,"rt":$n[2].GameObject,"sn":"endPanel2"},{"a":2,"n":"failPanel","t":4,"rt":$n[2].GameObject,"sn":"failPanel"},{"a":2,"n":"gamePlayCanvas","t":4,"rt":$n[2].GameObject,"sn":"gamePlayCanvas"},{"a":2,"n":"gamePlayPanel1","t":4,"rt":$n[2].GameObject,"sn":"gamePlayPanel1"},{"a":2,"n":"gamePlayPanel2","t":4,"rt":$n[2].GameObject,"sn":"gamePlayPanel2"},{"a":2,"n":"gamePlayPanel3","t":4,"rt":$n[2].GameObject,"sn":"gamePlayPanel3"},{"a":2,"n":"gamePlayPanel4","t":4,"rt":$n[2].GameObject,"sn":"gamePlayPanel4"},{"a":2,"n":"gamePlayPanel5","t":4,"rt":$n[2].GameObject,"sn":"gamePlayPanel5"},{"a":2,"n":"gamePlayPanel6","t":4,"rt":$n[2].GameObject,"sn":"gamePlayPanel6"},{"a":2,"n":"gamePlayPanel7","t":4,"rt":$n[2].GameObject,"sn":"gamePlayPanel7"},{"a":2,"n":"gamePlayPanel8","t":4,"rt":$n[2].GameObject,"sn":"gamePlayPanel8"},{"a":2,"n":"hand","t":4,"rt":$n[2].GameObject,"sn":"hand"},{"a":2,"n":"isAnimating","t":4,"rt":$n[0].Boolean,"sn":"isAnimating","box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":2,"n":"level","t":4,"rt":$n[0].Int32,"sn":"level","box":function ($v) { return Bridge.box($v, System.Int32);}},{"a":2,"n":"mainCanvas","t":4,"rt":$n[2].GameObject,"sn":"mainCanvas"},{"a":2,"n":"niceMatch","t":4,"rt":$n[2].GameObject,"sn":"niceMatch"},{"a":2,"n":"noMatch","t":4,"rt":$n[2].GameObject,"sn":"noMatch"},{"a":2,"n":"score","t":4,"rt":$n[0].Int32,"sn":"score","box":function ($v) { return Bridge.box($v, System.Int32);}},{"a":2,"n":"scoreTxt","t":4,"rt":$n[6].TMP_Text,"sn":"scoreTxt"},{"a":2,"n":"snake","t":4,"rt":$n[2].GameObject,"sn":"snake"},{"a":2,"n":"startClickHandler","t":4,"rt":StartClickHandler,"sn":"startClickHandler"},{"a":1,"backing":true,"n":"<CurrentState>k__BackingField","t":4,"rt":GameManager.GameState,"sn":"CurrentState","box":function ($v) { return Bridge.box($v, GameManager.GameState, System.Enum.toStringFn(GameManager.GameState));}}]}; }, $n);
+    $m("GameManager", function () { return {"nested":[GameManager.GameState],"att":1048577,"a":2,"m":[{"a":2,"isSynthetic":true,"n":".ctor","t":1,"sn":"ctor"},{"a":1,"n":"Awake","t":8,"sn":"Awake","rt":$n[0].Void},{"a":2,"n":"CTAClicked","t":8,"sn":"CTAClicked","rt":$n[0].Void},{"a":2,"n":"ChangeImageRow","t":8,"sn":"ChangeImageRow","rt":$n[0].Void},{"a":2,"n":"ChangeState","t":8,"pi":[{"n":"newState","pt":GameManager.GameState,"ps":0}],"sn":"ChangeState","rt":$n[0].Void,"p":[GameManager.GameState]},{"a":1,"n":"DestroyHandObj","t":8,"sn":"DestroyHandObj","rt":$n[3].IEnumerator},{"a":2,"n":"End","t":8,"sn":"End","rt":$n[0].Void},{"a":2,"n":"End2","t":8,"sn":"End2","rt":$n[3].IEnumerator},{"a":2,"n":"Fail","t":8,"sn":"Fail","rt":$n[3].IEnumerator},{"a":2,"n":"RestartGame","t":8,"sn":"RestartGame","rt":$n[0].Void},{"a":1,"n":"Start","t":8,"sn":"Start","rt":$n[0].Void},{"a":2,"n":"StartGame","t":8,"sn":"StartGame","rt":$n[0].Void},{"a":2,"n":"StartMusic","t":8,"sn":"StartMusic","rt":$n[0].Void},{"a":2,"n":"Win","t":8,"sn":"Win","rt":$n[3].IEnumerator},{"a":2,"n":"CurrentScore","t":16,"rt":$n[0].Int32,"g":{"a":2,"n":"get_CurrentScore","t":8,"rt":$n[0].Int32,"fg":"CurrentScore","box":function ($v) { return Bridge.box($v, System.Int32);}},"s":{"a":2,"n":"set_CurrentScore","t":8,"p":[$n[0].Int32],"rt":$n[0].Void,"fs":"CurrentScore"},"fn":"CurrentScore"},{"a":2,"n":"CurrentState","t":16,"rt":GameManager.GameState,"g":{"a":2,"n":"get_CurrentState","t":8,"rt":GameManager.GameState,"fg":"CurrentState","box":function ($v) { return Bridge.box($v, GameManager.GameState, System.Enum.toStringFn(GameManager.GameState));}},"s":{"a":1,"n":"set_CurrentState","t":8,"p":[GameManager.GameState],"rt":$n[0].Void,"fs":"CurrentState"},"fn":"CurrentState"},{"a":2,"n":"Instance","is":true,"t":4,"rt":GameManager,"sn":"Instance"},{"a":2,"n":"RockParticle","t":4,"rt":$n[2].GameObject,"sn":"RockParticle"},{"a":2,"n":"currentGamePlayPanel","t":4,"rt":$n[2].GameObject,"sn":"currentGamePlayPanel"},{"a":2,"n":"currentScore","t":4,"rt":$n[0].Int32,"sn":"currentScore","box":function ($v) { return Bridge.box($v, System.Int32);}},{"a":2,"n":"currentlyDragged","t":4,"rt":DraggableImage,"sn":"currentlyDragged"},{"a":2,"n":"enableSound","t":4,"rt":$n[0].Boolean,"sn":"enableSound","box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":2,"n":"end","t":4,"rt":$n[0].Boolean,"sn":"end","box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":2,"n":"endPanel","t":4,"rt":$n[2].GameObject,"sn":"endPanel"},{"a":2,"n":"endPanel2","t":4,"rt":$n[2].GameObject,"sn":"endPanel2"},{"a":2,"n":"failPanel","t":4,"rt":$n[2].GameObject,"sn":"failPanel"},{"a":2,"n":"gamePlayCanvas","t":4,"rt":$n[2].GameObject,"sn":"gamePlayCanvas"},{"a":2,"n":"gamePlayPanel1","t":4,"rt":$n[2].GameObject,"sn":"gamePlayPanel1"},{"a":2,"n":"gamePlayPanel2","t":4,"rt":$n[2].GameObject,"sn":"gamePlayPanel2"},{"a":2,"n":"gamePlayPanel3","t":4,"rt":$n[2].GameObject,"sn":"gamePlayPanel3"},{"a":2,"n":"gamePlayPanel4","t":4,"rt":$n[2].GameObject,"sn":"gamePlayPanel4"},{"a":2,"n":"gamePlayPanel5","t":4,"rt":$n[2].GameObject,"sn":"gamePlayPanel5"},{"a":2,"n":"gamePlayPanel6","t":4,"rt":$n[2].GameObject,"sn":"gamePlayPanel6"},{"a":2,"n":"gamePlayPanel7","t":4,"rt":$n[2].GameObject,"sn":"gamePlayPanel7"},{"a":2,"n":"gamePlayPanel8","t":4,"rt":$n[2].GameObject,"sn":"gamePlayPanel8"},{"a":2,"n":"hand","t":4,"rt":$n[2].GameObject,"sn":"hand"},{"a":2,"n":"isAnimating","t":4,"rt":$n[0].Boolean,"sn":"isAnimating","box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":2,"n":"level","t":4,"rt":$n[0].Int32,"sn":"level","box":function ($v) { return Bridge.box($v, System.Int32);}},{"a":2,"n":"mainCanvas","t":4,"rt":$n[2].GameObject,"sn":"mainCanvas"},{"a":2,"n":"niceMatch","t":4,"rt":$n[2].GameObject,"sn":"niceMatch"},{"a":2,"n":"noMatch","t":4,"rt":$n[2].GameObject,"sn":"noMatch"},{"a":2,"n":"score","t":4,"rt":$n[0].Int32,"sn":"score","box":function ($v) { return Bridge.box($v, System.Int32);}},{"a":2,"n":"scoreTxt","t":4,"rt":$n[6].TMP_Text,"sn":"scoreTxt"},{"a":2,"n":"snake","t":4,"rt":$n[2].GameObject,"sn":"snake"},{"a":2,"n":"startBtn","t":4,"rt":$n[2].GameObject,"sn":"startBtn"},{"a":2,"n":"startClickHandler","t":4,"rt":StartClickHandler,"sn":"startClickHandler"},{"a":1,"backing":true,"n":"<CurrentState>k__BackingField","t":4,"rt":GameManager.GameState,"sn":"CurrentState","box":function ($v) { return Bridge.box($v, GameManager.GameState, System.Enum.toStringFn(GameManager.GameState));}}]}; }, $n);
     /*GameManager end.*/
 
     /*GameManager+GameState start.*/

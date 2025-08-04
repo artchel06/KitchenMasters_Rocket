@@ -1,1 +1,1 @@
-{"id":20232,"path":"Assets/Animations/Hand.controller","assetBundleId":-1,"data":["Hand",[["Base Layer",0,0,0,-1,0,[],[23822,"Base Layer","Base Layer",[[23830,"HandAnim",0,"",0,0,"",0,20246,168487614,1797460166,0.400000005960464,"",0,"",0,1,[],[]]],[],[],[],[],23830]]],[],[20246],1]}
+{"id":20232,"path":"Assets/Animations/GamePlayPanel1.controller","assetBundleId":-1,"data":["GamePlayPanel1",[["Base Layer",0,0,0,-1,0,[],[23990,"Base Layer","Base Layer",[[24000,"PanelAnim",0,"",0,0,"",0,20230,-1313484135,1797460166,1,"",0,"",0,1,[],[]]],[],[],[],[],24000]]],[],[20230],1]}
