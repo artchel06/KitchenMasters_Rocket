@@ -13,8 +13,73 @@ MonoBehaviour:
   m_Name: AudioLibrary
   m_EditorClassIdentifier: 
   clips:
-  - key: 
+  - key: BGM
     channel: 0
-    clip: {fileID: 0}
-    volume: 0
+    clip: {fileID: 8300000, guid: bd5064ce2bc9fef49a033497860272b9, type: 3}
+    volume: 0.476
+    loop: 1
+  - key: OnAlarm
+    channel: 1
+    clip: {fileID: 8300000, guid: 71a8b7167bf5f1c408b4784e966eb43a, type: 3}
+    volume: 0.311
+    loop: 0
+  - key: OnFail
+    channel: 1
+    clip: {fileID: 8300000, guid: 97164c80dbc309b45ac2d801fc5c0515, type: 3}
+    volume: 0.311
+    loop: 0
+  - key: OnMatch
+    channel: 1
+    clip: {fileID: 8300000, guid: a562211b26905f543aa60bbe11c8c1a1, type: 3}
+    volume: 0.311
+    loop: 0
+  - key: OnMatch2
+    channel: 1
+    clip: {fileID: 8300000, guid: d91e88141f702294da3e05e2a4c7dbe3, type: 3}
+    volume: 0.311
+    loop: 0
+  - key: OnMatch3
+    channel: 1
+    clip: {fileID: 8300000, guid: 6556e6b813af9d24caae80a5481e43bb, type: 3}
+    volume: 0.311
+    loop: 0
+  - key: OnMovePiece
+    channel: 1
+    clip: {fileID: 8300000, guid: b025323fb57b44e4e9623b3cb74a56fe, type: 3}
+    volume: 0.311
+    loop: 0
+  - key: OnPop
+    channel: 1
+    clip: {fileID: 8300000, guid: ed12fa5e2fad9d742a1f774c02598ee4, type: 3}
+    volume: 0.311
+    loop: 0
+  - key: OnRock
+    channel: 1
+    clip: {fileID: 8300000, guid: e10f4a2c57e9dbc40aa08629454d5b89, type: 3}
+    volume: 0.311
+    loop: 0
+  - key: OnSmoke
+    channel: 1
+    clip: {fileID: 8300000, guid: 5ddab453ad362ce4bbb37278cd7ad57f, type: 3}
+    volume: 0.311
+    loop: 0
+  - key: OnChomp
+    channel: 1
+    clip: {fileID: 8300000, guid: 95f5e0b7a5ff6684383778875c70a3ab, type: 3}
+    volume: 0.311
+    loop: 0
+  - key: OnHis
+    channel: 1
+    clip: {fileID: 8300000, guid: 5294194e12ef82646a60fd742f48a14d, type: 3}
+    volume: 0.311
+    loop: 0
+  - key: OnWater
+    channel: 1
+    clip: {fileID: 8300000, guid: f0ca0ccfcf158e04b92ed6a54d543f30, type: 3}
+    volume: 0.311
+    loop: 0
+  - key: OnWin
+    channel: 1
+    clip: {fileID: 8300000, guid: 9da0164b16dc13d4688d953fd1a983df, type: 3}
+    volume: 0.311
     loop: 0
