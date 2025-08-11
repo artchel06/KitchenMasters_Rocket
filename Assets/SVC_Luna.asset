@@ -359,7 +359,7 @@ MonoBehaviour:
     keywords: []
   _includedShaderVariants: []
   _excludedShaderVariants: []
-  version: 529
+  version: 567
   _shaderParsedShaders:
   - ParsedSubShaders:
     - Index: 0
