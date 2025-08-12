@@ -222,17 +222,18 @@ public class GameManager : MonoBehaviour
 
     public void StartGame()
     {
-        //StartMusic();
-        //mainCanvas.gameObject.SetActive(false);
+        Debug.Log("asdfsfdsdf");
+        StartMusic();
+        mainCanvas.gameObject.SetActive(false);
         gamePlayCanvas.SetActive(true);
         gamePlayCanvas.GetComponent<CanvasGroupAnimator>().TriggerAnimate();
-       // AudioManager.Instance.PlaySFX("OnWater");
-        //AudioManager.Instance.PlaySFX("OnHiss");
+        AudioManager.Instance.PlaySFX("OnWater");
+        AudioManager.Instance.PlaySFX("OnHiss");
     }
 
     public void StartMusic()
     {
-        StartCoroutine(End2());
-        //AudioManager.Instance.PlayMusic("BGM");
+        //StartCoroutine(End2());
+        AudioManager.Instance.PlayMusic("BGM");
     }
 }

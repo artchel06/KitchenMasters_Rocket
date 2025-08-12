@@ -25,6 +25,7 @@ public class StartClickHandler : MonoBehaviour, IPointerDownHandler
 
     public void EnableSound()
     {
+        Debug.Log("start game");
         this.GetComponent<Image>().raycastTarget = false;
         GameManager.Instance.StartMusic();
         if (transform.parent != null)

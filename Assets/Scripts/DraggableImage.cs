@@ -29,14 +29,11 @@ public class DraggableImage : MonoBehaviour, IBeginDragHandler, IDragHandler, IE
 
     public void OnBeginDrag(PointerEventData eventData)
     {
-        StartCoroutine(GameManager.Instance.End2());
-        return;
-
         if (GameManager.Instance.startBtn != null && GameManager.Instance.startBtn.activeInHierarchy)
         {
             Destroy(GameManager.Instance.startBtn);
-            //GameManager.Instance.StartMusic();
-            GameManager.Instance.CTAClicked();
+            GameManager.Instance.StartMusic();
+            //GameManager.Instance.CTAClicked();
         }
         if (GameManager.Instance.hand != null && GameManager.Instance.hand.activeInHierarchy)
         {
@@ -67,7 +64,6 @@ public class DraggableImage : MonoBehaviour, IBeginDragHandler, IDragHandler, IE
 
     public void OnDrag(PointerEventData eventData)
     {
-        return;
         if (GameManager.Instance.isAnimating) { 
             rectTransform.position = originalPosition;
             return;
@@ -93,7 +89,6 @@ public class DraggableImage : MonoBehaviour, IBeginDragHandler, IDragHandler, IE
 
     public void OnEndDrag(PointerEventData eventData)
     {
-        return;
         if (GameManager.Instance.currentlyDragged == this)
         {
             // If not dropped on another valid item, snap back
@@ -110,7 +105,6 @@ public class DraggableImage : MonoBehaviour, IBeginDragHandler, IDragHandler, IE
 
     public void OnDrop(PointerEventData eventData)
     {
-        return;
         if (GameManager.Instance.currentlyDragged != null && GameManager.Instance.currentlyDragged != this)
         {
             //AudioManager.Instance.PlaySFX("OnMatch3");
